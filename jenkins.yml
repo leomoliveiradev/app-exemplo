@@ -1,0 +1,22 @@
+main_branch: main
+dev_branch: dev
+
+build:
+  cmd: |
+    echo "build fake (troque por composer/npm/go build/etc)"
+test:
+  cmd: |
+    echo "tests fake (troque por phpunit/pytest/jest/go test/etc)"
+
+deploy:
+  homolog:
+    type: container
+    cmd: |
+      echo "Deploy homolog local via docker compose"
+      docker compose -f infra/homolog/docker-compose.yml up -d --build
+
+  prod:
+    type: container
+    cmd: |
+      echo "Deploy prod local via docker compose"
+      docker compose -f infra/prod/docker-compose.yml up -d --build
